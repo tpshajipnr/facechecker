@@ -35,7 +35,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - - name: Accept Android SDK licenses and install platform 34
+      - name: Accept Android SDK licenses and install platform 34
         run: |
           SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -n1)
           yes | "$SDKM" --licenses > /dev/null || true
@@ -67,3 +67,4 @@ jobs:
           name: build-reports
           path: ${{ steps.proj.outputs.dir }}/app/build/reports
           if-no-files-found: ignore
+
